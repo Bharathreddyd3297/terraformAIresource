@@ -1,0 +1,40 @@
+# Copy this file to terraform.tfvars and change the values for your environment:
+#   cp terraform.tfvars.example terraform.tfvars
+# terraform.tfvars is git-ignored so your subscription details are not shared.
+
+subscription_id = "00000000-0000-0000-0000-000000000000"
+
+prefix      = "myteam"
+environment = "dev"
+location    = "eastus"
+
+# Set create_resource_group = false to use an existing resource group.
+create_resource_group = true
+# resource_group_name = "rg-existing-name"
+
+public_network_access_enabled = true
+local_auth_enabled            = true
+allowed_ip_ranges             = [] # e.g. ["203.0.113.10", "198.51.100.0/24"]
+
+model_deployments = {
+  "gpt-4o-mini" = {
+    model_name    = "gpt-4o-mini"
+    model_version = "2024-07-18"
+    sku_name      = "GlobalStandard"
+    capacity      = 10
+  }
+
+  # Uncomment to add an embeddings model:
+  # "text-embedding-3-small" = {
+  #   model_name    = "text-embedding-3-small"
+  #   model_version = "1"
+  #   sku_name      = "Standard"
+  #   capacity      = 10
+  # }
+}
+
+tags = {
+  project    = "azure-openai"
+  owner      = "your-team"
+  managed_by = "terraform"
+}
